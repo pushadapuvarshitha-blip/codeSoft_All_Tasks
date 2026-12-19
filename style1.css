@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+header {
+    background: #111b30;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #00d9ff;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #00d9ff;
+}
+
+/* Home */
+
+.home {
+    min-height: 90vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 25px;
+}
+
+.home-content h1 {
+    font-size: 45px;
+    color: #00d9ff;
+    margin: 15px 0;
+}
+
+.home-content h2 {
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #c5d0df;
+}
+
+.home-image img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #00d9ff;
+    box-shadow: 0 0 25px #00d9ff;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    margin-right: 10px;
+    padding: 12px 22px;
+    background: #00d9ff;
+    color: #0b1120;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.secondary {
+    background: transparent;
+    border: 2px solid #00d9ff;
+    color: #00d9ff;
+}
+
+/* Common Sections */
+
+section {
+    padding: 80px 10%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #00d9ff;
+}
+
+/* About */
+
+.about {
+    background: #111b30;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 18px;
+    color: #c5d0df;
+}
+
+/* Skills */
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.skill-box {
+    background: #111b30;
+    padding: 22px 35px;
+    border: 1px solid #00d9ff;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.skill-box:hover {
+    background: #00d9ff;
+    color: #0b1120;
+    transform: translateY(-8px);
+}
+
+/* Projects */
+
+.projects {
+    background: #111b30;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: #0b1120;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #263750;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+.project-card:hover {
+    border-color: #00d9ff;
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #c5d0df;
+    line-height: 1.7;
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #00d9ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Internship */
+
+.internship {
+    text-align: center;
+}
+
+.internship .project-card {
+    max-width: 650px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+/* Contact */
+
+.contact {
+    background: #111b30;
+    text-align: center;
+}
+
+.contact p {
+    color: #c5d0df;
+    font-size: 18px;
+}
+
+.contact-links {
+    margin-top: 30px;
+}
+
+.contact-links a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background: #00d9ff;
+    color: #0b1120;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-links a:hover {
+    background: white;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080d18;
+    color: #c5d0df;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .home-content h1 {
+        font-size: 32px;
+    }
+
+    .home-image img {
+        width: 200px;
+        height: 200px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}

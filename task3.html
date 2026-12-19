@@ -1,0 +1,190 @@
+?variant="standard" title="Calculator – HTML, CSS and JavaScript" id="63821"}
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 340px;
+            padding: 25px;
+            background: #1e1e2f;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        #display {
+            width: 100%;
+            height: 75px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            background: #eeeeee;
+            font-size: 28px;
+            text-align: right;
+            color: #222;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #35354a;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #50506b;
+            transform: scale(1.05);
+        }
+
+        .operator {
+            background: #ff9500;
+        }
+
+        .operator:hover {
+            background: #e68600;
+        }
+
+        .clear {
+            background: #e74c3c;
+        }
+
+        .equal {
+            background: #27ae60;
+            grid-column: span 2;
+        }
+
+        .equal:hover {
+            background: #219150;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Calculator</h2>
+
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendValue('%')">%</button>
+            <button class="operator" onclick="appendValue('/')">÷</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="operator" onclick="appendValue('*')">×</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="operator" onclick="appendValue('-')">−</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="operator" onclick="appendValue('+')">+</button>
+
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let display = document.getElementById("display");
+
+        // Add values to display
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        // Clear display
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        // Delete last character
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        // Perform calculation
+        function calculate() {
+            try {
+
+                let expression = display.value;
+
+                // Allow only valid calculator characters
+                if (!/^[0-9+\-*/%. ]+$/.test(expression)) {
+                    throw new Error("Invalid Input");
+                }
+
+                // Convert percentage into division by 100
+                expression = expression.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+
+                let result = Function('"use strict"; return (' + expression + ')')();
+
+                if (!Number.isFinite(result)) {
+                    throw new Error("Invalid Calculation");
+                }
+
+                display.value = Number(result.toFixed(10));
+
+            }
+            catch (error) {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+```

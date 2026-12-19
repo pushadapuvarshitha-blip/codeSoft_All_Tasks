@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Quiz Maker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fb;
+    color: #222;
+}
+
+header {
+    background: #263f91;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+nav button {
+    background: white;
+    color: #263f91;
+    border: none;
+    padding: 10px 16px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover {
+    background: #dce4ff;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+h2 {
+    color: #263f91;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.main-btn {
+    background: #263f91;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.main-btn:hover {
+    background: #172b6c;
+}
+
+.quiz-card {
+    background: #f3f5fb;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border-left: 5px solid #263f91;
+}
+
+.quiz-card button {
+    margin-top: 10px;
+}
+
+.question-box {
+    margin: 20px 0;
+}
+
+.option {
+    display: block;
+    padding: 14px;
+    margin: 10px 0;
+    background: #f0f2fa;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #dce4ff;
+}
+
+.option input {
+    width: auto;
+    margin-right: 10px;
+}
+
+.result {
+    text-align: center;
+}
+
+.result h1 {
+    color: #263f91;
+    font-size: 40px;
+    margin: 20px;
+}
+
+.correct {
+    color: green;
+}
+
+.wrong {
+    color: red;
+}
+
+.hidden {
+    display: none;
+}
+
+.question-form {
+    border: 1px solid #ddd;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    nav button {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📝 Quiz Maker</h1>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('create')">Create Quiz</button>
+        <button onclick="showPage('listing')">Take Quiz</button>
+        <button id="logoutBtn" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<div class="container" id="home">
+    <h2>Welcome to Online Quiz Maker!</h2>
+
+    <p>Create your own quizzes, challenge yourself,
+    and test your knowledge with exciting questions.</p>
+
+    <br>
+
+    <button class="main-btn" onclick="showPage('create')">
+        Create a Quiz
+    </button>
+
+    <button class="main-btn" onclick="showPage('listing')">
+        Take a Quiz
+    </button>
+</div>
+
+<!-- LOGIN PAGE -->
+
+<div class="container" id="login">
+    <h2>User Login</h2>
+
+    <input type="text" id="loginUser" placeholder="Username">
+
+    <input type="password" id="loginPass" placeholder="Password">
+
+    <button class="main-btn" onclick="login()">Login</button>
+
+    <p>Don't have an account?
+        <a href="#" onclick="showPage('register')">Register here</a>
+    </p>
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div class="container hidden" id="register">
+    <h2>Create an Account</h2>
+
+    <input type="text" id="regUser" placeholder="Enter Username">
+
+    <input type="password" id="regPass" placeholder="Enter Password">
+
+    <button class="main-btn" onclick="register()">Register</button>
+
+    <p>Already registered?
+        <a href="#" onclick="showPage('login')">Login here</a>
+    </p>
+</div>
+
+<!-- QUIZ CREATION PAGE -->
+
+<div class="container hidden" id="create">
+
+    <h2>Create New Quiz</h2>
+
+    <input type="text" id="quizTitle" placeholder="Enter Quiz Title">
+
+    <div id="questions"></div>
+
+    <button class="main-btn" onclick="addQuestion()">
+        + Add Question
+    </button>
+
+    <button class="main-btn" onclick="saveQuiz()">
+        Save Quiz
+    </button>
+
+</div>
+
+<!-- QUIZ LISTING PAGE -->
+
+<div class="container hidden" id="listing">
+
+    <h2>Available Quizzes</h2>
+
+    <div id="quizList"></div>
+
+</div>
+
+<!-- QUIZ TAKING PAGE -->
+
+<div class="container hidden" id="taking">
+
+    <h2 id="currentTitle"></h2>
+
+    <p id="progress"></p>
+
+    <div class="question-box">
+
+        <h3 id="questionText"></h3>
+
+        <div id="options"></div>
+
+    </div>
+
+    <button class="main-btn" onclick="nextQuestion()">
+        Next Question
+    </button>
+
+</div>
+
+<!-- RESULT PAGE -->
+
+<div class="container hidden" id="results">
+
+    <div class="result">
+
+        <h2>Quiz Completed!</h2>
+
+        <h1 id="score"></h1>
+
+        <p id="percentage"></p>
+
+        <h3>Correct Answers</h3>
+
+        <div id="answerReview"></div>
+
+        <button class="main-btn" onclick="showPage('listing')">
+            Back to Quizzes
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Online Quiz Maker | Learn and Test Your Knowledge</p>
+</footer>
+
+
+<script>
+
+// GET QUIZZES FROM LOCAL STORAGE
+
+let quizzes = JSON.parse(localStorage.getItem("quizzes")) || [];
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let currentUser = localStorage.getItem("currentUser");
+
+let currentQuiz = null;
+
+let questionIndex = 0;
+
+let userAnswers = [];
+
+let questionCount = 0;
+
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+
+    if (["home", "create", "listing", "taking", "results"].includes(page)
+        && !currentUser) {
+        alert("Please login first!");
+        page = "login";
+    }
+
+    document.querySelectorAll(".container").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.getElementById("logoutBtn").style.display =
+        currentUser ? "inline-block" : "none";
+
+    if (page === "listing") {
+        displayQuizzes();
+    }
+}
+
+
+// USER REGISTRATION
+
+function register() {
+
+    let username = document.getElementById("regUser").value.trim();
+
+    let password = document.getElementById("regPass").value;
+
+    if (!username || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (users.some(user => user.username === username)) {
+        alert("Username already exists!");
+        return;
+    }
+
+    users.push({ username, password });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration Successful!");
+
+    showPage("login");
+}
+
+
+// USER LOGIN
+
+function login() {
+
+    let username = document.getElementById("loginUser").value.trim();
+
+    let password = document.getElementById("loginPass").value;
+
+    let user = users.find(
+        u => u.username === username && u.password === password
+    );
+
+    if (user) {
+
+        currentUser = username;
+
+        localStorage.setItem("currentUser", username);
+
+        alert("Login Successful!");
+
+        showPage("home");
+
+    } else {
+
+        alert("Invalid Username or Password!");
+
+    }
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("currentUser");
+
+    currentUser = null;
+
+    showPage("login");
+}
+
+
+// ADD QUESTION
+
+function addQuestion() {
+
+    questionCount++;
+
+    let div = document.createElement("div");
+
+    div.className = "question-form";
+
+    div.innerHTML = `
+
+        <h3>Question ${questionCount}</h3>
+
+        <input type="text"
+        class="question"
+        placeholder="Enter your question">
+
+        <input type="text"
+        class="option1"
+        placeholder="Option 1">
+
+        <input type="text"
+        class="option2"
+        placeholder="Option 2">
+
+        <input type="text"
+        class="option3"
+        placeholder="Option 3">
+
+        <input type="text"
+        class="option4"
+        placeholder="Option 4">
+
+        <select class="correct">
+
+            <option value="">Select Correct Answer</option>
+
+            <option value="0">Option 1</option>
+
+            <option value="1">Option 2</option>
+
+            <option value="2">Option 3</option>
+
+            <option value="3">Option 4</option>
+
+        </select>
+
+        <button class="main-btn"
+        onclick="this.parentElement.remove()">
+        Remove Question
+        </button>
+
+    `;
+
+    document.getElementById("questions").appendChild(div);
+}
+
+
+// SAVE QUIZ
+
+function saveQuiz() {
+
+    let title = document.getElementById("quizTitle").value.trim();
+
+    let forms = document.querySelectorAll(".question-form");
+
+    if (!title || forms.length === 0) {
+        alert("Enter quiz title and add questions!");
+        return;
+    }
+
+    let questions = [];
+
+    for (let form of forms) {
+
+        let question = form.querySelector(".question").value.trim();
+
+        let options = [
+            form.querySelector(".option1").value.trim(),
+            form.querySelector(".option2").value.trim(),
+            form.querySelector(".option3").value.trim(),
+            form.querySelector(".option4").value.trim()
+        ];
+
+        let correct = form.querySelector(".correct").value;
+
+        if (!question || options.some(option => !option) || correct === "") {
+
+            alert("Please complete all question fields!");
+
+            return;
+        }
+
+        questions.push({
+            question,
+            options,
+            correct: Number(correct)
+        });
+
+    }
+
+    quizzes.push({
+        title,
+        creator: currentUser,
+        questions
+    });
+
+    localStorage.setItem("quizzes", JSON.stringify(quizzes));
+
+    alert("Quiz Created Successfully!");
+
+    document.getElementById("quizTitle").value = "";
+
+    document.getElementById("questions").innerHTML = "";
+
+    questionCount = 0;
+
+    showPage("listing");
+}
+
+
+// DISPLAY AVAILABLE QUIZZES
+
+function displayQuizzes() {
+
+    let list = document.getElementById("quizList");
+
+    list.innerHTML = "";
+
+    if (quizzes.length === 0) {
+
+        list.innerHTML = "<p>No quizzes available. Create one!</p>";
+
+        return;
+    }
+
+    quizzes.forEach((quiz, index) => {
+
+        let card = document.createElement("div");
+
+        card.className = "quiz-card";
+
+        let heading = document.createElement("h3");
+
+        heading.textContent = quiz.title;
+
+        let details = document.createElement("p");
+
+        details.textContent =
+            quiz.questions.length + " Questions | Created by " + quiz.creator;
+
+        let button = document.createElement("button");
+
+        button.className = "main-btn";
+
+        button.textContent = "Start Quiz";
+
+        button.onclick = () => startQuiz(index);
+
+        card.appendChild(heading);
+
+        card.appendChild(details);
+
+        card.appendChild(button);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+// START QUIZ
+
+function startQuiz(index) {
+
+    currentQuiz = quizzes[index];
+
+    questionIndex = 0;
+
+    userAnswers = [];
+
+    document.getElementById("currentTitle").textContent =
+        currentQuiz.title;
+
+    showPage("taking");
+
+    displayQuestion();
+}
+
+
+// DISPLAY ONE QUESTION AT A TIME
+
+function displayQuestion() {
+
+    let q = currentQuiz.questions[questionIndex];
+
+    document.getElementById("progress").textContent =
+        "Question " + (questionIndex + 1) +
+        " of " + currentQuiz.questions.length;
+
+    document.getElementById("questionText").textContent = q.question;
+
+    let optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        let label = document.createElement("label");
+
+        label.className = "option";
+
+        let radio = document.createElement("input");
+
+        radio.type = "radio";
+
+        radio.name = "answer";
+
+        radio.value = index;
+
+        label.appendChild(radio);
+
+        label.appendChild(document.createTextNode(option));
+
+        optionsDiv.appendChild(label);
+
+    });
+
+    document.querySelector("#taking button").textContent =
+        questionIndex === currentQuiz.questions.length - 1
+        ? "Submit Quiz"
+        : "Next Question";
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    let selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    if (!selected) {
+
+        alert("Please select an answer!");
+
+        return;
+    }
+
+    userAnswers.push(Number(selected.value));
+
+    if (questionIndex < currentQuiz.questions.length - 1) {
+
+        questionIndex++;
+
+        displayQuestion();
+
+    } else {
+
+        showResults();
+
+    }
+
+}
+
+
+// CALCULATE AND DISPLAY RESULTS
+
+function showResults() {
+
+    let score = 0;
+
+    let review = document.getElementById("answerReview");
+
+    review.innerHTML = "";
+
+    currentQuiz.questions.forEach((q, index) => {
+
+        let correct = userAnswers[index] === q.correct;
+
+        if (correct) {
+            score++;
+        }
+
+        let div = document.createElement("div");
+
+        div.className = "quiz-card";
+
+        let heading = document.createElement("h3");
+
+        heading.textContent = (index + 1) + ". " + q.question;
+
+        let yourAnswer = document.createElement("p");
+
+        yourAnswer.textContent =
+            "Your Answer: " + q.options[userAnswers[index]];
+
+        yourAnswer.className = correct ? "correct" : "wrong";
+
+        let correctAnswer = document.createElement("p");
+
+        correctAnswer.textContent =
+            "Correct Answer: " + q.options[q.correct];
+
+        correctAnswer.className = "correct";
+
+        div.appendChild(heading);
+
+        div.appendChild(yourAnswer);
+
+        div.appendChild(correctAnswer);
+
+        review.appendChild(div);
+
+    });
+
+    let total = currentQuiz.questions.length;
+
+    let percentage = (score / total) * 100;
+
+    document.getElementById("score").textContent =
+        score + " / " + total;
+
+    document.getElementById("percentage").textContent =
+        "Your Percentage: " + percentage.toFixed(2) + "%";
+
+    showPage("results");
+
+}
+
+
+// INITIAL PAGE
+
+if (currentUser) {
+    showPage("home");
+} else {
+    showPage("login");
+}
+
+</script>
+
+</body>
+</html>

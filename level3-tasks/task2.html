@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Management Tool</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>ProjectHub</h1>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#projects">Projects</a>
+            <a href="#tasks">Tasks</a>
+        </nav>
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard" id="dashboard">
+
+        <h2>Project Management Dashboard</h2>
+
+        <p>Manage your projects and track your team's progress.</p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3 id="totalProjects">0</h3>
+                <p>Total Projects</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending Tasks</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CREATE PROJECT -->
+
+    <section class="form-section">
+
+        <h2>Create New Project</h2>
+
+        <form id="projectForm">
+
+            <input
+                type="text"
+                id="projectName"
+                placeholder="Enter project name"
+                required
+            >
+
+            <textarea
+                id="projectDescription"
+                placeholder="Enter project description"
+                required
+            ></textarea>
+
+            <button type="submit">Create Project</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PROJECT LIST -->
+
+    <section class="projects-section" id="projects">
+
+        <h2>My Projects</h2>
+
+        <div id="projectList" class="project-grid"></div>
+
+    </section>
+
+
+    <!-- TASK MANAGEMENT -->
+
+    <section class="form-section" id="tasks">
+
+        <h2>Assign New Task</h2>
+
+        <form id="taskForm">
+
+            <select id="taskProject" required>
+                <option value="">Select Project</option>
+            </select>
+
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Enter task name"
+                required
+            >
+
+            <input
+                type="text"
+                id="assignedTo"
+                placeholder="Assign to team member"
+                required
+            >
+
+            <label>Deadline</label>
+
+            <input
+                type="date"
+                id="deadline"
+                required
+            >
+
+            <select id="taskStatus">
+
+                <option value="Pending">Pending</option>
+
+                <option value="In Progress">In Progress</option>
+
+                <option value="Completed">Completed</option>
+
+            </select>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- TASK LIST -->
+
+    <section class="tasks-section">
+
+        <h2>All Tasks</h2>
+
+        <div id="taskList"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>ProjectHub</h3>
+        <p>Organize Projects. Manage Tasks. Achieve Goals.</p>
+        <p>© 2026 ProjectHub. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="scripts.js"></script>
+
+</body>
+</html>
